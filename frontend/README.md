@@ -1,70 +1,79 @@
-# Getting Started with Create React App
+# PoskoLogistik — Frontend React (hasil konversi Google Stitch)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sistem pengelolaan stok, pengiriman, dan penerimaan bantuan posko. Project ini adalah konversi
+seluruh export Google Stitch (27 layar: 14 desktop + 13 mobile) menjadi **satu** aplikasi
+React.js (JSX) yang responsif. Backend/database belum ada; semua data memakai **data dummy**.
 
-## Available Scripts
+## Menjalankan di VS Code
 
-In the project directory, you can run:
+Prasyarat: Node.js 18+ (disarankan 20/22) dan koneksi internet (font Inter/Reddit Sans dan ikon
+Material Symbols dimuat dari Google Fonts, sama seperti export Stitch).
 
-### `npm start`
+```bash
+# 1. buka folder project di VS Code, lalu buka terminal (Ctrl + `)
+npm install
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# 2. jalankan development server
+npm run dev
+# buka http://localhost:5173
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# build produksi (opsional)
+npm run build && npm run preview
+```
 
-### `npm test`
+Login mengikuti desain (password bebas, wajib terisi):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Username berisi            | Diarahkan ke             |
+|----------------------------|--------------------------|
+| `pengirim` atau `budi`     | `/pengirim/tugas`        |
+| `koordinator` atau `siti`  | `/koordinator`           |
+| selain itu (mis. `rina`)   | `/admin`                 |
 
-### `npm run build`
+## Rute
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Rute | Halaman | Peran |
+|------|---------|-------|
+| `/login` | Login | Semua |
+| `/admin` | Dashboard | Admin |
+| `/admin/pengiriman` | Daftar Pengiriman (filter kode/posko/status) | Admin |
+| `/admin/pengiriman/buat` | Buat Pengiriman (+ popup Tambah Bahan, double confirm) | Admin |
+| `/admin/pengiriman/:kode` | Detail Pengiriman (stepper status) | Admin |
+| `/admin/posko` · `/admin/posko/:slug` | Daftar Posko · Detail/Form Posko | Admin |
+| `/admin/bahan-stok` | Bahan & Stok | Admin |
+| `/admin/log-aktivitas` | Log Aktivitas | Admin |
+| `/admin/pengguna` | Manajemen Pengguna | Admin |
+| `/pengirim/tugas` · `/pengirim/tugas/:kode` | Daftar Tugas · Detail Tugas | Pengirim |
+| `/koordinator` | Pengiriman & Konfirmasi + Ajukan Kebutuhan | Koordinator |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Desktop dan mobile memakai rute yang sama. Layout dipilih oleh `ResponsivePage`
+(breakpoint `lg` = 1024px): ≥ 1024px tampilan desktop (sidebar Admin), di bawahnya tampilan mobile
+(topbar + drawer Admin). Pengirim dan Koordinator tidak memakai sidebar.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Struktur
 
-### `npm run eject`
+```
+src/
+  main.jsx, App.jsx
+  routes/AppRoutes.jsx        # seluruh rute (React Router)
+  layouts/                    # AdminLayout (sidebar), AdminMobileLayout (drawer), ResponsivePage, adminNav
+  components/                 # StatusBadge, StatusStepper, DoubleConfirmModal, TambahBahanModal(+Mobile), ProofImage
+  hooks/                      # useMediaQuery, useDoubleConfirm
+  pages/
+    auth/ admin/ pengirim/ koordinator/
+      <Halaman>.jsx           # state + logika (hook) halaman
+      views/<Halaman>Desktop.jsx, <Halaman>Mobile.jsx   # markup dari Stitch
+  data/                       # data dummy: pengiriman, stok/bahan, posko, aset foto
+  styles/index.css            # Tailwind + gaya ikon
+tailwind.config.js            # token desain diambil apa adanya dari export Stitch
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Styling memakai Tailwind CSS dengan konfigurasi token identik dengan export Stitch, sehingga
+class pada markup tetap sama dan tampilan setia pada desain.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Menghubungkan ke backend nanti
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Ganti isi `src/data/*.js` dengan pemanggilan API (nama field mengikuti ERD: `pengiriman`,
+  `detail_pengiriman`, `stok_gudang`, `bukti_pengiriman`, dst.).
+- Aksi yang saat ini hanya mengubah state lokal ada di: `BuatPengiriman.jsx`, `DetailPosko.jsx`,
+  `DetailTugas.jsx`, `Koordinator.jsx` (callback `onConfirm` pada `dc.ask(...)`).
+- Foto bukti memakai URL dari export Stitch (`src/data/assets.js`); ganti dengan `path_foto`.

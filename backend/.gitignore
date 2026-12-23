@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.local
+.vercel/
+uploads/*
+!uploads/bukti/
+!uploads/.gitkeep
+uploads/bukti/*
+!uploads/bukti/.gitkeep
+*.log

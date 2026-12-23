@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: 2465986b-b27e-432f-8cdd-579c803385bb
+
+localResources:
+  specs:
+    - ../postman/specs/New Specification/New Specification.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/New Specification/New Specification.yaml: New Specification
