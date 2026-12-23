@@ -17,16 +17,6 @@ Aplikasi web **full-stack** berbasis **React (Vite)**, **Node.js (Express)**, da
 
 ---
 
-## Tim Pengembang
-
-| Nama | NIM | GitHub |
-| :--- | :--- | :--- |
-| Davin Christian Santoso | `[Isi NIM]` | [@vinss-1024](https://github.com/vinss-1024) |
-| Theofilus Elishan | `[Isi NIM]` | [@Theo-elisha](https://github.com/Theo-elisha) |
-| `[Tambah anggota lain jika ada]` | `[Isi NIM]` | `-` |
-
----
-
 ## Tech Stack & Arsitektur
 
 * **Frontend:** React 18, Vite, React Router, Tailwind CSS (responsif Desktop & Mobile)
