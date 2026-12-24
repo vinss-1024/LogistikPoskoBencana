@@ -13,17 +13,40 @@ Aplikasi web **full-stack** berbasis **React (Vite)**, **Node.js (Express)**, da
 | **Aplikasi Web (Live Demo)** | [https://logistik-posko-web.vercel.app](https://logistik-posko-web.vercel.app) |
 | **Backend REST API** | [https://logistik-posko-api.vercel.app](https://logistik-posko-api.vercel.app) |
 | **Health Check API & DB** | [https://logistik-posko-api.vercel.app/api/health](https://logistik-posko-api.vercel.app/api/health) |
+| **Prototype UI (Figma)** | [Figma Prototype PoskoLogistik](https://www.figma.com/design/a9PzEGrLXkRVP95SVyK6V3/Prototype-Sistem-Posko-Bencana) |
 | **Video Demo** | `[Isi tautan YouTube / Google Drive video demo di sini]` |
 
 ---
 
+## Akun Dummy / Demo (Akses Web Live & Lokal)
+
+Untuk mencoba langsung aplikasi web pada tautan **[https://logistik-posko-web.vercel.app](https://logistik-posko-web.vercel.app)** maupun saat dijalankan secara lokal, silakan login menggunakan akun dummy berikut.
+
+**Ringkasan Akun Dummy:**
+1. **Admin:** `admin@logistik.id`
+2. **Pengirim:** `pengirim1@logistik.id`, `pengirim2@logistik.id`
+3. **Koordinator:** `koordinator1@logistik.id`, `koordinator2@logistik.id`
+
+> **Semua password:** `password123`
+
+| No | Role | Email | Password | Hak Akses Utama |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **Admin Gudang** | `admin@logistik.id` | `password123` | Dashboard, CRUD Posko/User/Kategori/Bahan/Stok, Buat & Pantau Pengiriman, Log Aktivitas |
+| 2 | **Pengirim 1** | `pengirim1@logistik.id` | `password123` | Lihat Daftar Tugas, Mulai Perjalanan, Unggah Foto Bukti + GPS, Tandai Terkirim |
+| 3 | **Pengirim 2** | `pengirim2@logistik.id` | `password123` | Lihat Daftar Tugas, Mulai Perjalanan, Unggah Foto Bukti + GPS, Tandai Terkirim |
+| 4 | **Koordinator Posko 1** | `koordinator1@logistik.id` | `password123` | Ajukan Kebutuhan Posko, Pantau Pengiriman Masuk, Konfirmasi Penerimaan & Catat Selisih |
+| 5 | **Koordinator Posko 2** | `koordinator2@logistik.id` | `password123` | Ajukan Kebutuhan Posko, Pantau Pengiriman Masuk, Konfirmasi Penerimaan & Catat Selisih |
+
+---
+
+
 ## Tech Stack & Arsitektur
 
-* **Frontend:** React 18, Vite, React Router, Tailwind CSS (responsif Desktop & Mobile)
-* **Backend:** Node.js, Express.js, JWT Authentication (`jsonwebtoken`), `bcryptjs`, Multer
-* **Database:** PostgreSQL (14 tabel relasional, transaksi `BEGIN`/`COMMIT`/`ROLLBACK`, *view*, & validasi integritas) — di-host di **Neon PostgreSQL**
-* **Media Storage:** **Vercel Blob** (production) & local disk `backend/uploads/` (development)
-* **Deployment:** **Vercel** (Frontend SPA & Backend Serverless Function)
+- **Frontend:** React 18, Vite, React Router, Tailwind CSS (responsif Desktop & Mobile)
+- **Backend:** Node.js, Express.js, JWT Authentication (`jsonwebtoken`), `bcryptjs`, Multer
+- **Database:** PostgreSQL (14 tabel relasional, transaksi `BEGIN`/`COMMIT`/`ROLLBACK`, *views*, *stored procedures*, & validasi integritas) — di-host di **Neon PostgreSQL**
+- **Media Storage:** **Vercel Blob** (production) & local disk `backend/uploads/` (development)
+- **Deployment:** **Vercel** (Frontend SPA & Backend Serverless Function)
 
 ---
 
@@ -32,28 +55,28 @@ Aplikasi web **full-stack** berbasis **React (Vite)**, **Node.js (Express)**, da
 Aplikasi menerapkan autentikasi JWT dengan 3 peran pengguna:
 
 1. **Admin Gudang (`admin`)**
-   * **Dashboard Monitoring:** Ringkasan total posko aktif, stok kritis, pengiriman berjalan, permintaan menunggu, dan daftar selisih penerimaan.
-   * **CRUD Master Data:** Manajemen Posko Bantuan, Pengguna/Akun, Kategori Bantuan, dan Bahan Bantuan.
-   * **Manajemen Stok Gudang:** Penambahan/pembaruan stok gudang dan pengurangan stok otomatis saat pengiriman dibuat (validasi anti-stok negatif).
-   * **Manajemen Permintaan & Pengiriman:** Meninjau permintaan dari koordinator posko, membuat pengiriman baru, menugaskan pengirim, dan melacak status hingga selesai.
-   * **Log Aktivitas:** Audit trail otomatis setiap aksi penting di sistem.
+   - **Dashboard Monitoring:** Ringkasan total posko aktif, stok kritis, pengiriman berjalan, permintaan menunggu, dan daftar selisih penerimaan.
+   - **CRUD Master Data:** Manajemen Posko Bantuan, Pengguna/Akun, Kategori Bantuan, dan Bahan Bantuan.
+   - **Manajemen Stok Gudang:** Penambahan/pembaruan stok gudang dan pengurangan stok otomatis saat pengiriman dibuat (validasi anti-stok negatif).
+   - **Manajemen Permintaan & Pengiriman:** Meninjau permintaan dari koordinator posko, membuat pengiriman baru, menugaskan pengirim, dan melacak status hingga selesai.
+   - **Log Aktivitas:** Audit trail otomatis setiap aksi penting di sistem.
 
 2. **Pengirim / Kurir (`pengirim`)**
-   * Melihat daftar tugas pengiriman yang ditugaskan.
-   * Memperbarui status pengiriman ke **Dalam Perjalanan** (`Mulai Perjalanan`).
-   * Mengunggah **1–5 foto bukti serah terima** (tersimpan di Vercel Blob) beserta **koordinat GPS** dan keterangan.
-   * Menandai pengiriman sebagai **Terkirim** (wajib memiliki minimal 1 foto bukti).
+   - Melihat daftar tugas pengiriman yang ditugaskan.
+   - Memperbarui status pengiriman ke **Dalam Perjalanan** (`Mulai Perjalanan`).
+   - Mengunggah **1–5 foto bukti serah terima** (tersimpan di Vercel Blob) beserta **koordinat GPS** dan keterangan.
+   - Menandai pengiriman sebagai **Terkirim** (wajib memiliki minimal 1 foto bukti).
 
 3. **Koordinator Posko (`koordinator`)**
-   * Mengajukan **Permintaan Kebutuhan Posko** (multi-item bahan) dan memantau statusnya.
-   * Melihat daftar pengiriman yang masuk ke poskonya beserta preview foto bukti pengiriman.
-   * Melakukan **Konfirmasi Penerimaan** per item barang (otomatis mendeteksi status `dikonfirmasi` jika jumlah cocok atau `ada_selisih` jika terdapat kekurangan/selisih disertai catatan).
+   - Mengajukan **Permintaan Kebutuhan Posko** (multi-item bahan) dan memantau statusnya.
+   - Melihat daftar pengiriman yang masuk ke poskonya beserta preview foto bukti pengiriman.
+   - Melakukan **Konfirmasi Penerimaan** per item barang (otomatis mendeteksi status `dikonfirmasi` jika jumlah cocok atau `ada_selisih` jika terdapat kekurangan/selisih disertai catatan).
 
 ---
 
 ## Desain Basis Data (ERD & 14 Tabel SQL)
 
-Basis data dirancang dalam bentuk ternormalisasi dengan **14 tabel relasional**. Skrip SQL lengkap tersedia pada file [`dbLogistikPosko.sql`](./dbLogistikPosko.sql) dan [`backend/database/dbLogistikPosko.sql`](./backend/database/dbLogistikPosko.sql).
+Basis data dirancang dalam bentuk ternormalisasi (BCNF) dengan **14 tabel relasional**. Skrip SQL lengkap tersedia pada folder [`sql/`](./sql/) (`01_schema.sql`, `02_seed.sql`, `03_views.sql`, `04_procedures.sql`, `05_demo.sql`) serta [`dbLogistikPosko.sql`](./dbLogistikPosko.sql).
 
 ### Entity-Relationship Diagram (ERD)
 
@@ -108,6 +131,7 @@ LogistikPoskoBencana/
 │   │   └── services/        # Klien HTTP (Fetch API ke backend)
 │   ├── .env.example         # Template environment variables frontend
 │   └── vercel.json          # Konfigurasi SPA rewrite di Vercel
+├── sql/                     # 01_schema.sql, 02_seed.sql, 03_views.sql, 04_procedures.sql, 05_demo.sql
 ├── dbLogistikPosko.sql      # Skrip DDL skema database PostgreSQL
 ├── ERD LogistikPosko.png    # Gambar diagram ERD
 └── README.md                # Dokumentasi proyek
@@ -115,28 +139,14 @@ LogistikPoskoBencana/
 
 ---
 
-## Akun Demo (Live & Lokal)
-
-Seluruh akun bawaan dari proses seeding menggunakan kata sandi yang sama: **`password123`**
-
-| Role | Email | Kata Sandi |
-| :--- | :--- | :--- |
-| **Admin Gudang** | `admin@logistik.id` | `password123` |
-| **Pengirim 1** | `pengirim1@logistik.id` | `password123` |
-| **Pengirim 2** | `pengirim2@logistik.id` | `password123` |
-| **Koordinator Posko 1** | `koordinator1@logistik.id` | `password123` |
-| **Koordinator Posko 2** | `koordinator2@logistik.id` | `password123` |
-
----
-
 ## Panduan Menjalankan Proyek di Lokal (How to Run)
 
 ### Prasyarat
 Pastikan perangkat sudah terpasang:
-* **Node.js** versi `18.x` atau lebih baru (`node -v`)
-* **npm** (`npm -v`)
-* **PostgreSQL** versi `14+` (beserta `psql` atau pgAdmin)
-* **Git**
+- **Node.js** versi `18.x` atau lebih baru (`node -v`)
+- **npm** (`npm -v`)
+- **PostgreSQL** versi `14+` (beserta `psql` atau pgAdmin)
+- **Git**
 
 ---
 
@@ -187,7 +197,7 @@ cd LogistikPoskoBencana
    JWT_EXPIRES_IN=1d
    FRONTEND_URL=http://localhost:5173
    ```
-4. Jalankan script **seed** untuk mengisi data awal (roles, akun demo, posko, kategori, bahan, dan stok awal):
+4. Jalankan script **seed** untuk mengisi data awal (roles, akun dummy, posko, kategori, bahan, dan stok awal):
    ```bash
    npm run seed
    ```
@@ -222,7 +232,7 @@ Buka **terminal baru** (biarkan terminal backend tetap menyala):
    ```bash
    npm run dev
    ```
-5. Buka browser dan akses **`http://localhost:5173`**, lalu login menggunakan salah satu **Akun Demo** di atas.
+5. Buka browser dan akses **`http://localhost:5173`**, lalu login menggunakan salah satu **Akun Dummy** di bagian atas.
 
 ---
 
